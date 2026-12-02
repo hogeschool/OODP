@@ -16,7 +16,6 @@ Take the Employee class from last week and make the following modifications:
 public class Employee : Person
 {
     private string EmployeeID { get; }
-
     public override string ID => $"{base.ID}\nEmployee ID: {EmployeeID}";
 
     public Employee(string bsn, string name, int age, string employeeID)

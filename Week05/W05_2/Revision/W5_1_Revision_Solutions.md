@@ -19,7 +19,7 @@ Revision
          private set => Age = Math.Clamp(value, 0, 150);
     }
     ```
-    > Both the `get` and `set` accessors access the property itself instead of a field. This causes infinite recursion and eventually a stack overflow. The property should use a backing field instead.
+    > Both the `get` and `set` accessors access the property itself instead of a field. This causes infinite recursion and eventually a stack overflow. The property should either write to `field` or use a backing field instead.
 - What is an auto implemented property?
     > An auto-implemented property is a property where the compiler automatically creates the backing field.
 - What is a read-only property?

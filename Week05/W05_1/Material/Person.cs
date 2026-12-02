@@ -30,33 +30,28 @@ public class Person
 
     // string BSN { get; } // default access modifier is private
 
-    // auto-implemented property with default value
-    // public string Name { get; set; } // Public property acts just like a public field
-    public string Name { get; private set; } = "John Doe";
-
-    private int _age; // backing field
+    // auto-implemented property with a default value
+    // public string Name { get; set; } // Public read/write property acts just like a public field
+    public string Name { get; private set; } = "John Doe"; // read from anywhere; write to only from within this class
 
     // Multi-Line
     // protected int Age {
-    //     get => _age;
+    //     get;
     //     private set {
-    //         if(value > 150){
-    //             _age = 150;
-    //         }
-    //         else if(_age < 0){
-    //             _age = 0;
-    //         }
-    //         else{
-    //             _age = value;
-    //         }
+    //         if (_age < 0)
+    //             field = 0;
+    //         else if (value > 150)
+    //             field = 150;
+    //         else
+    //             field = value;
     //     }
-    // }    
+    // }
 
     // One line
     protected int Age
     {
-        get => _age;
-        private set => _age = Math.Clamp(value, 0, 150);
+        get;
+        private set => field = Math.Clamp(value, 0, 150);
     }
 
     // Infinite loop; why?
@@ -80,15 +75,12 @@ public class Person
         BSN = bsn;
     }
 
+    // The only way to change Age is through this method,
+    // meaning it can only ever be increased, by 1 at a time.
     public void IncreaseAge()
     {
         Age += 1;
     }
-
-    // public int GetAge()
-    // {
-    //     return Age;
-    // }
 
     // Virtual method can be overridden 
     // public virtual string GetID()
