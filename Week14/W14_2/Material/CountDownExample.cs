@@ -2,8 +2,9 @@ static class CountDownExample
 {
     public static void Run()
     {
-        Console.WriteLine("=== Countdown from 10 ===");
-        PrintCountDown(10);
+        int countFrom = 10;
+        Console.WriteLine($"=== Countdown from {countFrom} ===");
+        PrintCountDown(countFrom);
     }
     
     private static void PrintCountDown(int count)
@@ -16,7 +17,6 @@ static class CountDownExample
         // else: recursive case
         Console.WriteLine(count);
         // Recursive step: count - 1 (moves closer to 0)
-        // Recursive call: PrintCountDown(count - 1)
         PrintCountDown(count - 1); // Recursive call
     }
     
