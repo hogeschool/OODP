@@ -8,7 +8,7 @@ Revision
 - When is recursion useful?
 - What problems might you run into when using recursion? 
 - What does the following code do? What value would be returned by Mystery(5)
-    ```
+    ```c#
         public static int Mystery(int n)
         {
             return n <= 1 ? 1 : n * Mystery(n - 1);
